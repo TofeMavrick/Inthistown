@@ -17,7 +17,7 @@ export function makeLook({S,C,R,sun,town,W,H}){
  {const e=new T.Scene();const m=new T.Mesh(new T.SphereGeometry(50,32,16),skyMat());e.add(m);const g=new T.Mesh(new T.CircleGeometry(60,24),new T.MeshBasicMaterial({color:'#7d9a62'}));g.rotation.x=-Math.PI/2;g.position.y=-6;e.add(g);
   for(const[x,z]of[[-20,18],[20,18]]){const b=new T.Mesh(new T.PlaneGeometry(14,10),new T.MeshBasicMaterial({color:new T.Color(4,3.8,3.5)}));b.position.set(x,24,z);b.lookAt(0,0,0);e.add(b)}
   const p=new T.PMREMGenerator(R);S.environment=p.fromScene(e,.03).texture;S.environmentIntensity=.55}
- S.traverse(o=>{if(o.isHemisphereLight){o.intensity=.85;o.color.set('#dcefff');o.groundColor.set('#9a8f6a')}});
+ let hemi;S.traverse(o=>{if(o.isHemisphereLight){hemi=o;o.intensity=.85;o.color.set('#dcefff');o.groundColor.set('#9a8f6a')}});
  sun.color.set('#ffe2b0');sun.intensity=3.5;sun.shadow.mapSize.setScalar(2560);sun.shadow.radius=3.5;sun.shadow.bias=-.0004;sun.shadow.normalBias=.035;
  const rim=new T.DirectionalLight('#a9d4ff',1.1);S.add(rim,rim.target);
  // materials: every flat material becomes a physical one. Saturated paint on cars goes glossy, greys become metal.
@@ -70,9 +70,9 @@ export function makeLook({S,C,R,sun,town,W,H}){
  if(Q.bloom)comp.addPass(new UnrealBloomPass(new T.Vector2(W/4,H/4),.22,.6,1.0));
  comp.addPass(new OutputPass());R.toneMapping=T.NoToneMapping;
  const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},t:{value:0},amt:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform sampler2D tDiffuse;uniform float t,amt;varying vec2 u;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453);}void main(){vec3 c=texture2D(tDiffuse,u).rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.1);c=mix(c,c*c*(3.-2.*c),.22);c*=mix(vec3(.97,.99,1.05),vec3(1.03,1.,.96),smoothstep(.15,.8,l));vec2 q=u-.5;c*=1.-dot(q,q)*.42*amt;c+=(h(u)-.5)*.012;gl_FragColor=vec4(c,1.);}'});comp.addPass(grade);
+  fragmentShader:'uniform sampler2D tDiffuse;uniform float t,amt;varying vec2 u;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453);}void main(){vec3 c=texture2D(tDiffuse,u).rgb;vec3 kn=vec3(.88);c=mix(c,kn+.12*(1.-exp(-(max(c,kn)-kn)/.3)),step(kn,c));c=clamp(c,0.,1.);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.1);c=mix(c,c*c*(3.-2.*c),.22);c*=mix(vec3(.97,.99,1.05),vec3(1.03,1.,.96),smoothstep(.15,.8,l));vec2 q=u-.5;c*=1.-dot(q,q)*.42*amt;c+=(h(u)-.5)*.012;gl_FragColor=vec4(c,1.);}'});comp.addPass(grade);
  return{sky,dress,clouds,rim,comp,render(t,o={}){
-  const sp=!!o.space;sky.material.uniforms.night.value=o.night||0;clouds.visible=!(o.night>.6);sky.visible=!sp&&!o.flatSky;S.environmentIntensity=sp?.4:.55;sky.position.copy(C.position);
+  const sp=!!o.space;sky.material.uniforms.night.value=o.night||0;clouds.visible=!(o.night>.6);sky.visible=!sp&&!o.flatSky;const dm=o.dim||0;S.environmentIntensity=(sp?.4:.55)*(1-.72*dm);sun.intensity=3.5*(1-.88*dm);rim.intensity=1.1*(1-.4*dm);hemi.intensity=.85*(1-.68*dm);sky.position.copy(C.position);
   for(const c of clouds.children)c.position.x=c.userData.x+t*c.userData.v;
   // a slow handheld drift keeps every shot alive
   if(!o.still){C.position.x+=Math.sin(t*1.1)*.035;C.position.y+=Math.sin(t*1.7+1)*.025;C.rotation.z+=Math.sin(t*.9)*.0035}

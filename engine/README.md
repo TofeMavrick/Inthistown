@@ -32,3 +32,6 @@ About 1.6 seconds a frame for stills, and about 15 to 25 minutes for a full vide
 Run `nohup setsid bash build.sh name.mp4 > b.log 2>&1 &` and check on it with foreground sleeps under 10 minutes. It renders in 3-second parts in `seg/`; to fix a part, delete that file and run it again. If it stops, run it again and it carries on.
 
 `examples/` has the script, scenes and sounds of the numbers video (cars, engines, space, a snail kart) to borrow building methods from.
+
+## Dark indoor sets
+Pass `dim` (0 to 1, set `window.dim` in a shot) to `look.render` to turn the daylight down. Add your own `SpotLight` or `PointLight` once, at the start, and keep intensities low (about 5 to 30 for a spot 15 units away): far too bright breaks the colours.
