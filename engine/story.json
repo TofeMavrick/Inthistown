@@ -1,0 +1,170 @@
+{
+ "name": "Eli",
+ "band": [
+  "TAKE",
+  "A SEAT"
+ ],
+ "duration": 39.35,
+ "trips": [
+  14.59,
+  15.59,
+  16.59,
+  36.15,
+  37.15,
+  38.2
+ ],
+ "tempo": 1.3,
+ "lines": [
+  {
+   "id": "a1",
+   "say": "In this town, no chair is safe from me.",
+   "caption": "In this town, no chair is safe from me.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 0.2,
+   "end": 2.03
+  },
+  {
+   "id": "a2",
+   "say": "I'm Eli. I weigh five hundred kilos.",
+   "caption": "I'm Eli. I weigh 500 kilos.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 2.33,
+   "end": 4.71
+  },
+  {
+   "id": "b1",
+   "say": "Kitchen chair.",
+   "caption": "Kitchen chair.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 5.16,
+   "end": 6.06
+  },
+  {
+   "id": "b2",
+   "say": "Office chair.",
+   "caption": "Office chair.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 7.41,
+   "end": 8.31
+  },
+  {
+   "id": "b3",
+   "say": "Park bench.",
+   "caption": "Park bench.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 10.16,
+   "end": 10.99
+  },
+  {
+   "id": "c1",
+   "say": "Now chairs run when they see me.",
+   "caption": "Now chairs run when they see me.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 12.94,
+   "end": 14.49
+  },
+  {
+   "id": "d1",
+   "say": "So the town built me a special one.",
+   "caption": "So the town built me a special one.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 17.79,
+   "end": 19.49
+  },
+  {
+   "id": "d2",
+   "say": "Solid steel. Tested by an elephant.",
+   "caption": "Solid steel. Tested by an elephant.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 19.79,
+   "end": 22.06
+  },
+  {
+   "id": "d3",
+   "say": "I sat down.",
+   "caption": "I sat down.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 22.56,
+   "end": 23.49
+  },
+  {
+   "id": "d4",
+   "say": "And it held.",
+   "caption": "And it held.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 24.49,
+   "end": 25.3
+  },
+  {
+   "id": "d5",
+   "say": "The ground didn't.",
+   "caption": "The ground didn't.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 26.0,
+   "end": 26.99
+  },
+  {
+   "id": "e1",
+   "say": "I landed in a chair shop.",
+   "caption": "I landed in a chair shop.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 29.29,
+   "end": 30.63
+  },
+  {
+   "id": "e2",
+   "say": "On opening day.",
+   "caption": "On opening day.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 31.63,
+   "end": 32.65
+  },
+  {
+   "id": "j1",
+   "say": "We're closed.",
+   "caption": "\"We're closed.\"",
+   "voice": 9,
+   "speed": 1.25,
+   "pitch": 0.75,
+   "other": true,
+   "at": 33.15,
+   "end": 34.58
+  },
+  {
+   "id": "z1",
+   "say": "No chair is safe.",
+   "caption": "No chair is safe.",
+   "voice": 5,
+   "speed": 1.0,
+   "pitch": 1.3,
+   "at": 34.93,
+   "end": 36.0
+  }
+ ]
+}
